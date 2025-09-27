@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login com Google - Plataforma Bíblica</title>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+    body { font-family: Arial; text-align:center; padding: 50px; }
+    #user-info { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Plataforma Bíblica</h1>
+<p>Faça login com sua conta Google</p>
+
+<!-- Botão do Google -->
+<div id="g_id_onload"
+     data-client_id="SUA_CLIENT_ID_DO_GOOGLE.apps.googleusercontent.com"
+     data-callback="handleCredentialResponse">
+</div>
+<div class="g_id_signin" data-type="standard"></div>
+
+<div id="user-info" class="hidden">
+    <h2>Bem-vindo(a)!</h2>
+    <p id="user-name"></p>
+    <img id="user-pic" alt="Avatar" style="border-radius:50%; width:100px;">
+</div>
+
+<script>
+function handleCredentialResponse(response) {
+    // Decodifica token JWT do Google
+    const data = parseJwt(response.credential);
+
+    // Mostra info do usuário
+    document.getElementById('user-info').classList.remove('hidden');
+    document.getElementById('user-name').innerText = data.name;
+    document.getElementById('user-pic').src = data.picture;
+
+    // Aqui você pode mostrar suas seções da plataforma
+    alert("Login realizado com sucesso! Bem-vindo(a) " + data.name);
+}
+
+// Função para decodificar JWT
+function parseJwt (token) {
+    const base64Url = token.split('.')[1];
+    const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(atob(base64).split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+    }).join('')));
+}
+</script>
+
+</body>
+</html>
+
+</div>
+
+</div>
+
+<script>
+document.getElementById('btnLogin').addEventListener('click', function() {
+    const user = document.getElementById('login-user').value.trim();
+    const pass = document.getElementById('login-pass').value.trim();
+    const msg = document.getElementById('login-msg');
+
+    if (!user || !pass) {
+        msg.innerText = "Preencha todos os campos!";
+        return;
+    }
+<script>
+document.getElementById('btnRegister').addEventListener('click', function() {
+    const user = document.getElementById('reg-user').value.trim();
+    const pass = document.getElementById('reg-pass').value.trim();
+    const msg = document.getElementById('reg-msg');
+
+    if (!user || !pass) {
+        msg.style.color = 'red';
+        msg.innerText = 'Preencha todos os campos!';
+        return;
+    }
+
+    let users = JSON.parse(localStorage.getItem('usuarios') || '[]');
+
+    // Verifica se usuário já existe
+    if (users.find(u => u.user === user)) {
+        msg.style.color = 'red';
+        msg.innerText = 'Usuário já existe!';
+        return;
+    }
+
+    // Adiciona novo usuário
+    users.push({ user, pass });
+    localStorage.setItem('usuarios', JSON.stringify(users));
+
+    msg.style.color = 'green';
+    msg.innerText = 'Registrado com sucesso! Agora faça login.';
+    
+    // Limpa campos
+    document.getElementById('reg-user').value = '';
+    document.getElementById('reg-pass').value = '';
+});
+</script>
+
+</style>
+</head>
+<body>
+
+<header>
+<h1>IPI GUARULHOS WEB</h1>
+<p>Jogos, Mods, Avatares e Comunidade</p>
+</header>
+
+<nav id="menu" class="hidden">
+    <a href="#apps">Apps</a>
+    <a href="#jogos">Jogos</a>
+    <a href="#mods">Mods</a>
+    <a href="#comunidade">Comunidade</a>
+    <a href="#localizacao">Localização</a>
+    <a href="#ia">IA Bíblica</a>
+    <a href="#avatares">Avatares</a>
+    <a href="#" onclick="logout()">Sair</a>
+</nav>
+
+<section id="auth-section">
+    <div class="login-box">
+        <h2>Login</h2>
+        <input type="text" id="login-user" placeholder="Nome de usuário">
+        <input type="password" id="login-pass" placeholder="Senha">
+        <button onclick="login()">Entrar</button>
+        <p id="login-msg" style="color:red;"></p>
+    </div>
+    <div class="register-box">
+        <h2>Registrar</h2>
+        <input type="text" id="reg-user" placeholder="Nome de usuário">
+        <input type="password" id="reg-pass" placeholder="Senha">
+        <button onclick="register()">Registrar</button>
+        <p id="reg-msg" style="color:green;"></p>
+    </div>
+</section>
+
+<section id="apps" class="hidden"><h2>Apps Bíblicos</h2><p>Baixe apps educativos.</p></section>
+<section id="jogos" class="hidden"><h2>Jogos Bíblicos</h2><p>Jogos educativos baseados em histórias bíblicas.</p></section>
+<section id="mods" class="hidden"><h2>Mods Bíblicos de Minecraft</h2><p>Mods de histórias bíblicas.</p></section>
+<section id="comunidade" class="hidden"><h2>Comunidade</h2><p>Interaja com outros usuários.</p></section>
+<section id="localizacao" class="hidden"><h2>Endereço da Igreja</h2><p>Rua Rafael, 44 - Guarulhos</p><div id="map" style="width:100%;height:300px;border-radius:10px;"></div></section>
+<section id="ia" class="hidden">
+<h2>IA Bíblica</h2>
+<input type="text" id="pergunta" placeholder="Digite sua pergunta">
+<button onclick="responder()">Perguntar</button>
+<p id="resposta"></p>
+</section>
+<section id="avatares" class="hidden">
+<h2>Escolha seu Avatar</h2>
+<div style="display:flex;gap:10px;">
+    <div style="width:50px;height:50px;background:#4CAF50;border-radius:50%;text-align:center;line-height:50px;color:white;cursor:pointer;" onclick="alert('Avatar 1 selecionado')">1</div>
+    <div style="width:50px;height:50px;background:#45a049;border-radius:50%;text-align:center;line-height:50px;color:white;cursor:pointer;" onclick="alert('Avatar 2 selecionado')">2</div>
+</div>
+</section>
+
+<script>
+    // Verifica se usuário já está logado
+    if(localStorage.getItem('logado') === 'true') showPlatform();
+
+    function register() {
+        const user = document.getElementById('reg-user').value.trim();
+        const pass = document.getElementById('reg-pass').value.trim();
+        if(!user || !pass) { document.getElementById('reg-msg').innerText = "Preencha todos os campos!"; return; }
+
+        let users = JSON.parse(localStorage.getItem('usuarios')||'[]');
+        if(users.find(u=>u.user===user)){ document.getElementById('reg-msg').innerText = "Usuário já existe!"; return; }
+        users.push({user,pass});
+        localStorage.setItem('usuarios',JSON.stringify(users));
+        document.getElementById('reg-msg').innerText = "Registrado com sucesso!";
+    }
+
+    function login() {
+        const user = document.getElementById('login-user').value.trim();
+        const pass = document.getElementById('login-pass').value.trim();
+        let users = JSON.parse(localStorage.getItem('usuarios')||'[]');
+        const match = users.find(u=>u.user===user && u.pass===pass);
+        if(match){
+            localStorage.setI
+
